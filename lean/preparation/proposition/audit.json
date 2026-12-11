@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length one the sole partition has one part of size n. At length n the sole partition consists of n ones. Both classes are included whenever they occur in a comparison.",
+      "clause": "partition-class",
+      "conclusion": "The filter enumerates exactly the length class in the manuscript. The ambient space includes nonpartitions, which the two equalities exclude.",
+      "definitions": "An index with value i represents a part of size i plus one. Repeating each size by its multiplicity and sorting yields the unique nonincreasing partition sequence.",
+      "dependencies": "The target uses finite function enumeration and finite sums from Mathlib. The identification comes from the authors’ partition definition and frequency notation.",
+      "hypotheses": "The weighted sum equals the size being partitioned and the unweighted sum equals the selected length. A positive part and its multiplicity are each bounded by the size.",
+      "nonvacuity": "For each admissible length k, take one part of size n minus k plus one together with k minus one parts of size one. This gives a member even when k equals n.",
+      "quantifiers": "For each natural size and admissible length, the finite enumeration ranges once over every multiplicity vector with the prescribed two sums.",
+      "scope_and_credit": "The partition definition and frequency notation are in Section One on printed pages one and two. The length classes serve the original conjecture on printed page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Extending the polynomial sum from the largest part to n appends zero terms. The empty partition never enters a comparison because the allowed lengths are positive.",
+      "clause": "polynomial-normalization",
+      "conclusion": "The rational integralValue incorporates division by k after summing the exact monomial integrals. This carries the polynomial normalization into the target.",
+      "definitions": "The coefficient of each positive power is the multiplicity of the corresponding part. Division by the number of parts gives the normalized polynomial.",
+      "dependencies": "Equation Three supplies the normalized polynomial. Theorem Fourteen evaluates its integral, which explains why the Lean code can omit a polynomial object.",
+      "hypotheses": "The vector belongs to the selected length class, so its part multiplicities sum to k and k is positive. Powers above the largest part have coefficient zero.",
+      "nonvacuity": "Every admissible class contains the partition with one part of size n minus k plus one and k minus one ones. Its normalization divides by a positive length.",
+      "quantifiers": "The normalization is performed separately for each partition in the selected length class and applies across the real unit interval.",
+      "scope_and_credit": "Section One on printed page three gives Equation Three. The normalization defines the values in Conjecture Four and concerns neither derivatives nor derivative separation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All monomial denominators are at least two. At length n every part is one and the formula yields one half, including the single partition of size one.",
+      "clause": "single-partition-integral",
+      "conclusion": "The rational integralValue equals the real integral after rational embedding. The finite sum uses cast multiplicities and casts the index before adding two.",
+      "definitions": "The integrand term for a part of size j contributes its multiplicity divided by j plus one before dividing the full sum by the length.",
+      "dependencies": "Section Four, subsection One, printed page eleven proves the exact formula in Theorem Fourteen. Rational embedding preserves the values and their order.",
+      "hypotheses": "The class condition fixes the positive length k. The Lean index starts at zero, so a represented size is i.val plus one and the monomial integral denominator is i.val plus two.",
+      "nonvacuity": "Both compared classes have positive lengths and contain at least one partition. Each integral value in their sums is therefore defined by positive denominators.",
+      "quantifiers": "The exact formula applies to every partition in either class and sums over all positive part sizes up to the fixed size.",
+      "scope_and_credit": "Theorem Fourteen is an evaluation formula due to Dawsey, Russell, and Urban. It supplies the summands used to state their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At either singleton length class the cardinality divisor is one. The upper endpoint has length n and occurs on the right of the final comparison.",
+      "clause": "equal-weight-average",
+      "conclusion": "The Lean expression sums integralValue over lengthClass and divides by lengthClass.card. It is the arithmetic mean of the manuscript integrals.",
+      "definitions": "The inner division by the length normalizes each partition polynomial. The outer division by the class cardinality assigns equal weight to each partition.",
+      "dependencies": "Theorem Fourteen justifies rational integral values, and preservation of sums, division by positive numbers, and order under rational embedding transfers the real mean.",
+      "hypotheses": "Both classes under comparison have lengths between one and the fixed size. Each filtered finite class is nonempty and its cardinality is a positive rational denominator.",
+      "nonvacuity": "For each compared length, the partition with one part of size n minus that length plus one and the remaining parts equal to one witnesses a nonempty class.",
+      "quantifiers": "For one fixed size and selected positive length, the average sums the integral values of every partition in the class exactly once.",
+      "scope_and_credit": "The arithmetic mean is specified by Conjecture Four on printed page four. The combined partition method in Section Four gives an equivalent evaluation of the same mean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size zero has no eligible length, and size one gives a singleton chain. The first comparison is available at size two and the final right-hand class has length equal to the size.",
+      "clause": "adjacent-inequalities",
+      "conclusion": "Lean ends with avg length ≤ avg (length + 1), the same nonstrict direction as the manuscript. All adjacent comparisons together give the full chain by transitivity.",
+      "definitions": "The fixed size is shared by both terms, and the local average is applied at the chosen length and its immediate successor.",
+      "dependencies": "The exact integral formula and the order-preserving rational embedding justify comparing rational averages. The target uses Mathlib and leaves the inequalities as the proof obligation.",
+      "hypotheses": "The length guard gives a positive left length and a right length at most the size. Thus every comparison in the manuscript chain has two defined means.",
+      "nonvacuity": "There are actual comparisons from size two onward. Both length classes have members by the partition with one large part and all remaining parts equal to one.",
+      "quantifiers": "The target prefix universally quantifies the natural size and length and guards comparisons by a lower bound of one and a strict upper bound given by the size.",
+      "scope_and_credit": "The authors state the entire chain as Conjecture Four. Theorems Five and Six establish the first comparison on its domain and the second for sufficiently large sizes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca81166d3cf32bc2bd5d4ccab4aa4e40522a4237bd4ea216b3e51e90a68cb1ad",
+  "repository": "lean4human/L4H-20261211-094454-852A-PartitionIntegralAveragesAreNondecreasingWithLength",
+  "reviewer_operation": "site-review-M72q4d72gXnHBgLU5EVMXNgNI5lSpvjJIlkXd5hphw8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript states the original authors’ complete Conjecture Four as both the chain and all its adjacent inequalities. The frozen Lean proposition has the identical quantifiers and conclusion after representing partitions by multiplicities and applying the exact integral evaluation of Theorem Fourteen. It preserves the positive-length domain, both normalizations, equal weighting within each class, and nonstrict direction. The first and sufficiently-large second comparisons are partial results in the source.",
+  "source_digest": "e2d38085bbb02ad674eb7a065674e97f8aa95b0fdd90ef56d84dc145c819d178",
+  "target_id": "proposition"
+}
