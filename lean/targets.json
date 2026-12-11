@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-094454-852A-PartitionIntegralAveragesAreNondecreasingWithLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $\\lambda\\in\\mathcal{P}_{n,\\ell}$, let $m_i(\\lambda)$ be the multiplicity of the part $i$. Define the normalized partition polynomial on $[0,1]$ by\n$$\n\\widehat f_\\lambda(x)=\\frac{1}{\\ell}\\sum_{i=1}^{n}m_i(\\lambda)x^i.\n$$\nDefine the arithmetic mean of the integrals over this length class by\n$$\n\\operatorname{Avg}(n,\\ell)=\\frac{1}{|\\mathcal{P}_{n,\\ell}|}\n  \\sum_{\\lambda\\in\\mathcal{P}_{n,\\ell}}\\int_0^1\\widehat f_\\lambda(x)\\,dx .\n$$\nThe integral of each partition is exactly $\\frac{1}{\\ell}\\sum_{i=1}^{n}\\frac{m_i(\\lambda)}{i+1}$.\n\nProve or disprove that for every positive integer $n$,\n$$\n\\operatorname{Avg}(n,1)\\le \\operatorname{Avg}(n,2)\\le\\cdots\\le\\operatorname{Avg}(n,n).\n$$\nEquivalently, the conjecture asks for $\\operatorname{Avg}(n,\\ell)\\le \\operatorname{Avg}(n,\\ell+1)$ for every $1\\le \\ell<n$.",
+          "title": "Average normalized partition integrals are nondecreasing with length",
+          "value": "The conjecture asks whether, for a fixed integer being partitioned, the mean normalized integral increases weakly as the number of parts increases. It compares whole length classes of partitions with equal weight within each class."
+        },
+        "zh": {
+          "statement": "对 $\\lambda\\in\\mathcal{P}_{n,\\ell}$，以 $m_i(\\lambda)$ 表示部件 $i$ 的重数。在 $[0,1]$ 上定义归一化分拆多项式\n$$\n\\widehat f_\\lambda(x)=\\frac{1}{\\ell}\\sum_{i=1}^{n}m_i(\\lambda)x^i.\n$$\n对同一长度类中各分拆的归一化多项式积分取算术平均，记为\n$$\n\\operatorname{Avg}(n,\\ell)=\\frac{1}{|\\mathcal{P}_{n,\\ell}|}\n  \\sum_{\\lambda\\in\\mathcal{P}_{n,\\ell}}\\int_0^1\\widehat f_\\lambda(x)\\,dx .\n$$\n每个分拆的积分恰为 $\\frac{1}{\\ell}\\sum_{i=1}^{n}\\frac{m_i(\\lambda)}{i+1}$。\n\n证明或否证如下猜想。对每个正整数 $n$，\n$$\n\\operatorname{Avg}(n,1)\\le \\operatorname{Avg}(n,2)\\le\\cdots\\le\\operatorname{Avg}(n,n).\n$$\n等价地，对每个 $1\\le\\ell<n$，都有 $\\operatorname{Avg}(n,\\ell)\\le\\operatorname{Avg}(n,\\ell+1)$。",
+          "title": "归一化分拆多项式的积分平均值随分拆长度不减",
+          "value": "这个猜想询问，分拆的总大小固定时，归一化多项式的积分在同一长度类内取平均后，所得平均值是否随部件数不减。每个长度类中的分拆都以相同权重计入。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Madeline Locus Dawsey",
+          "Tyler Russell",
+          "Dannie Urban"
+        ],
+        "locator": "Section One, Conjecture Four, printed page four of the second arXiv version. See Equation Three on printed page three and Theorem Fourteen on printed page eleven.",
+        "path": "README.md",
+        "prior_credit": "Dawsey, Russell, and Urban posed the conjecture and reported checking it numerically through size fifty. Their Theorem Five proves the first comparison throughout its domain. Their Theorem Six proves the second comparison for sufficiently large sizes.",
+        "revision": "c75f74a2019f99f3f0642639652d2718dad289b7",
+        "sha256": "e2d38085bbb02ad674eb7a065674e97f8aa95b0fdd90ef56d84dc145c819d178"
+      },
+      "state": "preparing",
+      "target_digest": "9b1c1c827b8f09933a96d93760402c24da22357fa0d3c60c4f1af32e578954d9"
+    }
+  }
 }
