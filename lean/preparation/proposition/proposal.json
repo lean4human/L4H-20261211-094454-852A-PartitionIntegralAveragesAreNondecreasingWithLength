@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer. A partition of $n$ is a nonincreasing finite sequence of positive integers with sum $n$. Its length is its number of parts, counted with multiplicity. For each $1 \\le \\ell \\le n$, let $\\mathcal{P}_{n,\\ell}$ be the set of all partitions of $n$ of length $\\ell$. Each such set is nonempty, and each partition in it receives equal weight.",
+      "id": "partition-class",
+      "lean_fragment": "    let partSizes : Finset (Fin n) := Finset.univ\n    let multiplicities : Finset (Fin n → Fin (n + 1)) := Finset.univ\n    let partitionSize (m : Fin n → Fin (n + 1)) : ℕ :=\n      partSizes.sum (fun i => (i.val + 1) * (m i).val)\n    let partitionLength (m : Fin n → Fin (n + 1)) : ℕ :=\n      partSizes.sum (fun i => (m i).val)\n    let avg (k : ℕ) : ℚ :=\n      let lengthClass :=\n        multiplicities.filter (fun m => partitionSize m = n ∧ partitionLength m = k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\lambda\\in\\mathcal{P}_{n,\\ell}$, let $m_i(\\lambda)$ be the multiplicity of the part $i$. Define the normalized partition polynomial on $[0,1]$ by\n$$\n\\widehat f_\\lambda(x)=\\frac{1}{\\ell}\\sum_{i=1}^{n}m_i(\\lambda)x^i.\n$$",
+      "id": "polynomial-normalization",
+      "lean_fragment": "      let integralValue (m : Fin n → Fin (n + 1)) : ℚ :=\n        (partSizes.sum (fun i => ((m i).val : ℚ) / ((i.val : ℚ) + 2))) / (k : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integral of each partition is exactly $\\frac{1}{\\ell}\\sum_{i=1}^{n}\\frac{m_i(\\lambda)}{i+1}$.",
+      "id": "single-partition-integral",
+      "lean_fragment": "      let integralValue (m : Fin n → Fin (n + 1)) : ℚ :=\n        (partSizes.sum (fun i => ((m i).val : ℚ) / ((i.val : ℚ) + 2))) / (k : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the arithmetic mean of the integrals over this length class by\n$$\n\\operatorname{Avg}(n,\\ell)=\\frac{1}{|\\mathcal{P}_{n,\\ell}|}\n  \\sum_{\\lambda\\in\\mathcal{P}_{n,\\ell}}\\int_0^1\\widehat f_\\lambda(x)\\,dx .\n$$",
+      "id": "equal-weight-average",
+      "lean_fragment": "    let avg (k : ℕ) : ℚ :=\n      let lengthClass :=\n        multiplicities.filter (fun m => partitionSize m = n ∧ partitionLength m = k)\n      let integralValue (m : Fin n → Fin (n + 1)) : ℚ :=\n        (partSizes.sum (fun i => ((m i).val : ℚ) / ((i.val : ℚ) + 2))) / (k : ℚ)\n      lengthClass.sum integralValue / (lengthClass.card : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every positive integer $n$,\n$$\n\\operatorname{Avg}(n,1)\\le \\operatorname{Avg}(n,2)\\le\\cdots\\le\\operatorname{Avg}(n,n).\n$$\nEquivalently, the conjecture asks for $\\operatorname{Avg}(n,\\ell)\\le \\operatorname{Avg}(n,\\ell+1)$ for every $1\\le \\ell<n$.",
+      "id": "adjacent-inequalities",
+      "lean_fragment": "avg length ≤ avg (length + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c75f74a2019f99f3f0642639652d2718dad289b7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition encodes each partition by its part multiplicities and compares the exact rational averages of consecutive length classes. The exact integral formula makes this comparison equivalent to the original comparison of real integrals.",
+      "credit": "Madeline Locus Dawsey, Tyler Russell, and Dannie Urban posed Conjecture Four in Derivatives and Integrals of Polynomials Associated with Integer Partitions. They report numerical checks through size fifty. Their Theorem Five covers the first comparison on its domain, and their Theorem Six covers the second comparison for sufficiently large sizes.",
+      "motivation": "For a fixed integer being partitioned, individual normalized integrals can vary within a length class. The conjecture asks whether their arithmetic means are nondecreasing as the number of parts increases.",
+      "statement": "For $\\lambda\\in\\mathcal{P}_{n,\\ell}$, let $m_i(\\lambda)$ be the multiplicity of the part $i$. Define the normalized partition polynomial on $[0,1]$ by\n$$\n\\widehat f_\\lambda(x)=\\frac{1}{\\ell}\\sum_{i=1}^{n}m_i(\\lambda)x^i.\n$$\nDefine the arithmetic mean of the integrals over this length class by\n$$\n\\operatorname{Avg}(n,\\ell)=\\frac{1}{|\\mathcal{P}_{n,\\ell}|}\n  \\sum_{\\lambda\\in\\mathcal{P}_{n,\\ell}}\\int_0^1\\widehat f_\\lambda(x)\\,dx .\n$$\nThe integral of each partition is exactly $\\frac{1}{\\ell}\\sum_{i=1}^{n}\\frac{m_i(\\lambda)}{i+1}$.\n\nProve or disprove that for every positive integer $n$,\n$$\n\\operatorname{Avg}(n,1)\\le \\operatorname{Avg}(n,2)\\le\\cdots\\le\\operatorname{Avg}(n,n).\n$$\nEquivalently, the conjecture asks for $\\operatorname{Avg}(n,\\ell)\\le \\operatorname{Avg}(n,\\ell+1)$ for every $1\\le \\ell<n$.",
+      "title": "Average normalized partition integrals are nondecreasing with length"
+    },
+    "zh": {
+      "contribution": "Lean 以各部件的重数唯一表示分拆，比较相邻长度类的精确有理平均值。借助原论文的积分公式，该比较与原题中的实数积分平均值比较等价。",
+      "credit": "Madeline Locus Dawsey、Tyler Russell 和 Dannie Urban 在《与整数分拆相关的多项式的导数与积分》中提出猜想四，并报告核验了大小不超过五十的情形。定理五证明允许范围内的第一项比较，定理六证明大小充分大时的第二项比较。",
+      "motivation": "固定分拆的总大小后，同一长度类中的归一化积分可以取不同值。猜想询问这些积分的算术平均值是否随部件数增加而不减。",
+      "statement": "对 $\\lambda\\in\\mathcal{P}_{n,\\ell}$，以 $m_i(\\lambda)$ 表示部件 $i$ 的重数。在 $[0,1]$ 上定义归一化分拆多项式\n$$\n\\widehat f_\\lambda(x)=\\frac{1}{\\ell}\\sum_{i=1}^{n}m_i(\\lambda)x^i.\n$$\n对同一长度类中各分拆的归一化多项式积分取算术平均，记为\n$$\n\\operatorname{Avg}(n,\\ell)=\\frac{1}{|\\mathcal{P}_{n,\\ell}|}\n  \\sum_{\\lambda\\in\\mathcal{P}_{n,\\ell}}\\int_0^1\\widehat f_\\lambda(x)\\,dx .\n$$\n每个分拆的积分恰为 $\\frac{1}{\\ell}\\sum_{i=1}^{n}\\frac{m_i(\\lambda)}{i+1}$。\n\n证明或否证如下猜想。对每个正整数 $n$，\n$$\n\\operatorname{Avg}(n,1)\\le \\operatorname{Avg}(n,2)\\le\\cdots\\le\\operatorname{Avg}(n,n).\n$$\n等价地，对每个 $1\\le\\ell<n$，都有 $\\operatorname{Avg}(n,\\ell)\\le\\operatorname{Avg}(n,\\ell+1)$。",
+      "title": "归一化分拆多项式的积分平均值随分拆长度不减"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-094454-852A-PartitionIntegralAveragesAreNondecreasingWithLength",
+  "review_scope": {
+    "boundary_cases": "A size of zero has no allowed positive length and a size of one has no adjacent pair. For positive sizes the first and last classes are singleton classes, and the monotonicity is nonstrict.",
+    "correspondence": {
+      "conclusion": "For every allowable adjacent pair the exact rational average at the shorter length is at most the exact rational average at the next length, which expresses the full nondecreasing chain.",
+      "correspondence": "Bounded multiplicity vectors filtered by weighted and unweighted sums encode every partition once. Exact evaluation and the order-preserving embedding of the rationals identify the two averages with the paper’s real means.",
+      "definitions": "Section One gives nonincreasing sequences of positive parts, frequency notation and normalization by the number of parts. Theorem Fourteen expresses each unit-interval integral as a finite sum of rational terms.",
+      "hypotheses": "The partition size is positive in the manuscript. Lean quantifies natural sizes and lengths, comparing a positive length strictly below the size with its successor. Both length classes are nonempty.",
+      "reviewer": "site-review-M72q4d72gXnHBgLU5EVMXNgNI5lSpvjJIlkXd5hphw8",
+      "scope": "This is the full numbered conjecture for all sizes and eligible adjacent lengths. The paper’s partial theorems and the separate derivative question serve as contextual evidence with their own scopes.",
+      "source_statement": "Conjecture Four, Section One, printed page four of the second arXiv version, states that the averages of normalized integrals for partitions of a fixed size form a nondecreasing chain ordered by the number of parts."
+    },
+    "dependencies": "Mathlib supplies finite enumeration, finite sums and rational arithmetic. The semantic correspondence uses Equation Three, Theorem Fourteen, and the order-preserving inclusion of rational numbers into real numbers.",
+    "domains": "Sizes, lengths and multiplicities are natural numbers. The original polynomials are real valued on the closed unit interval, and both exact averages in the Lean comparison are rational.",
+    "nonvacuity": "Every class with a positive length at most the size has a partition formed by taking one large part and filling the remaining places with ones. Length and class-cardinality denominators are positive in each comparison.",
+    "preparer": "site-publication-c75f74a2019f99f3f0642639652d2718dad289b7",
+    "reviewer": "site-review-M72q4d72gXnHBgLU5EVMXNgNI5lSpvjJIlkXd5hphw8",
+    "source_sha256": "e2d38085bbb02ad674eb7a065674e97f8aa95b0fdd90ef56d84dc145c819d178",
+    "target_digest": "9b1c1c827b8f09933a96d93760402c24da22357fa0d3c60c4f1af32e578954d9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Madeline Locus Dawsey",
+      "Tyler Russell",
+      "Dannie Urban"
+    ],
+    "locator": "Section One, Conjecture Four, printed page four of the second arXiv version. See Equation Three on printed page three and Theorem Fourteen on printed page eleven.",
+    "path": "README.md",
+    "prior_credit": "Dawsey, Russell, and Urban posed the conjecture and reported checking it numerically through size fifty. Their Theorem Five proves the first comparison throughout its domain. Their Theorem Six proves the second comparison for sufficiently large sizes.",
+    "revision": "c75f74a2019f99f3f0642639652d2718dad289b7",
+    "sha256": "e2d38085bbb02ad674eb7a065674e97f8aa95b0fdd90ef56d84dc145c819d178"
+  },
+  "source_digest": "e2d38085bbb02ad674eb7a065674e97f8aa95b0fdd90ef56d84dc145c819d178",
+  "sources": {
+    "README.md": {
+      "sha256": "e2d38085bbb02ad674eb7a065674e97f8aa95b0fdd90ef56d84dc145c819d178"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n length : ℕ), 1 ≤ length → length < n →\n    let partSizes : Finset (Fin n) := Finset.univ\n    let multiplicities : Finset (Fin n → Fin (n + 1)) := Finset.univ\n    let partitionSize (m : Fin n → Fin (n + 1)) : ℕ :=\n      partSizes.sum (fun i => (i.val + 1) * (m i).val)\n    let partitionLength (m : Fin n → Fin (n + 1)) : ℕ :=\n      partSizes.sum (fun i => (m i).val)\n    let avg (k : ℕ) : ℚ :=\n      let lengthClass :=\n        multiplicities.filter (fun m => partitionSize m = n ∧ partitionLength m = k)\n      let integralValue (m : Fin n → Fin (n + 1)) : ℚ :=\n        (partSizes.sum (fun i => ((m i).val : ℚ) / ((i.val : ℚ) + 2))) / (k : ℚ)\n      lengthClass.sum integralValue / (lengthClass.card : ℚ)\n    avg length ≤ avg (length + 1)\n",
+    "state": "preparing",
+    "target_digest": "9b1c1c827b8f09933a96d93760402c24da22357fa0d3c60c4f1af32e578954d9"
+  },
+  "target_id": "proposition"
+}
