@@ -24,6 +24,30 @@
           "value": "这个猜想询问，分拆的总大小固定时，归一化多项式的积分在同一长度类内取平均后，所得平均值是否随部件数不减。每个长度类中的分拆都以相同权重计入。"
         }
       },
+      "review": {
+        "boundary_cases": "A size of zero has no allowed positive length and a size of one has no adjacent pair. For positive sizes the first and last classes are singleton classes, and the monotonicity is nonstrict.",
+        "correspondence": {
+          "conclusion": "For every allowable adjacent pair the exact rational average at the shorter length is at most the exact rational average at the next length, which expresses the full nondecreasing chain.",
+          "correspondence": "Bounded multiplicity vectors filtered by weighted and unweighted sums encode every partition once. Exact evaluation and the order-preserving embedding of the rationals identify the two averages with the paper’s real means.",
+          "definitions": "Section One gives nonincreasing sequences of positive parts, frequency notation and normalization by the number of parts. Theorem Fourteen expresses each unit-interval integral as a finite sum of rational terms.",
+          "hypotheses": "The partition size is positive in the manuscript. Lean quantifies natural sizes and lengths, comparing a positive length strictly below the size with its successor. Both length classes are nonempty.",
+          "reviewer": "site-review-M72q4d72gXnHBgLU5EVMXNgNI5lSpvjJIlkXd5hphw8",
+          "scope": "This is the full numbered conjecture for all sizes and eligible adjacent lengths. The paper’s partial theorems and the separate derivative question serve as contextual evidence with their own scopes.",
+          "source_statement": "Conjecture Four, Section One, printed page four of the second arXiv version, states that the averages of normalized integrals for partitions of a fixed size form a nondecreasing chain ordered by the number of parts."
+        },
+        "dependencies": "Mathlib supplies finite enumeration, finite sums and rational arithmetic. The semantic correspondence uses Equation Three, Theorem Fourteen, and the order-preserving inclusion of rational numbers into real numbers.",
+        "domains": "Sizes, lengths and multiplicities are natural numbers. The original polynomials are real valued on the closed unit interval, and both exact averages in the Lean comparison are rational.",
+        "evidence": {
+          "audit_sha256": "19d46f12dd39af7cca8be37f3adb28dabf4c382d2f685054312c6b427a4452e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ca81166d3cf32bc2bd5d4ccab4aa4e40522a4237bd4ea216b3e51e90a68cb1ad"
+        },
+        "nonvacuity": "Every class with a positive length at most the size has a partition formed by taking one large part and filling the remaining places with ones. Length and class-cardinality denominators are positive in each comparison.",
+        "preparer": "site-publication-c75f74a2019f99f3f0642639652d2718dad289b7",
+        "reviewer": "site-review-M72q4d72gXnHBgLU5EVMXNgNI5lSpvjJIlkXd5hphw8",
+        "source_sha256": "e2d38085bbb02ad674eb7a065674e97f8aa95b0fdd90ef56d84dc145c819d178",
+        "target_digest": "9b1c1c827b8f09933a96d93760402c24da22357fa0d3c60c4f1af32e578954d9"
+      },
       "source": {
         "authors": [
           "Madeline Locus Dawsey",
@@ -36,7 +60,7 @@
         "revision": "c75f74a2019f99f3f0642639652d2718dad289b7",
         "sha256": "e2d38085bbb02ad674eb7a065674e97f8aa95b0fdd90ef56d84dc145c819d178"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9b1c1c827b8f09933a96d93760402c24da22357fa0d3c60c4f1af32e578954d9"
     }
   }
